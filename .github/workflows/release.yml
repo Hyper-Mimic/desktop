@@ -1,7 +1,7 @@
 name: Release
 
 on:
-  workflow_dispatch:  # ← 改为手动触发
+  workflow_dispatch:  # manual trigger only
     inputs:
       release_tag:
         description: 'Release tag (e.g., v1.0.0)'
@@ -24,8 +24,9 @@ permissions:
 
 jobs:
   release-linux:
+    name: Build Linux
     runs-on: ubuntu-latest
-    # 如果 platform 不是 all 或 linux，跳过这个 job
+    # Skip unless the selected platform is all or linux
     if: github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux'
     steps:
     - name: Checkout
@@ -61,6 +62,7 @@ jobs:
         retention-days: 1
 
   release-mac:
+    name: Build macOS
     runs-on: macos-latest
     if: github.event.inputs.platform == 'all' || github.event.inputs.platform == 'mac'
     steps:
@@ -104,6 +106,7 @@ jobs:
         retention-days: 1
 
   release-windows:
+    name: Build Windows
     runs-on: windows-latest
     if: github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows'
     steps:
@@ -152,12 +155,13 @@ jobs:
         retention-days: 1
 
   # ==========================================
-  # 上传到 GitHub Releases
+  # Upload to GitHub Releases
   # ==========================================
   upload-release:
+    name: Publish release
     needs: [release-linux, release-mac, release-windows]
     runs-on: ubuntu-latest
-    # 只有当至少一个平台成功时才运行
+    # Run even if some platform jobs failed, unless the workflow was cancelled
     if: always() && !cancelled()
     steps:
       - name: Checkout
