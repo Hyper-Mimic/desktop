@@ -2,6 +2,13 @@ This document is the authoritative source for HyperMimic's changelogs. Everythin
 
 Prefix notes with "Windows:", "macOS:", or "Linux:" as needed. Do not use **formatting** or [links](https://hypermimic.netlify.app/).
 
+# 1.2.1-beta (2026-12-13)
+
+- 修复了许多已知bug，优化许多细节
+- 高级设置功能完善：优化作品加载速度、alert允许选择不同的显示方式、不指定浏览器视口最小宽高度、工作区背景新增“压暗”效果
+- 新功能：小地图
+- 优化造型编辑器的触屏体验
+
 # 1.2.0 (2026-11-21)
 
 - 修复了成千上万个的bug，完善了成百上千个的细节处理
